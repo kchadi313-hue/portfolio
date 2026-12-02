@@ -262,3 +262,146 @@ footer {
     padding: 25px 20px 30px;
   }
 }
+@media (hover:hover) {
+  .grille .realisation {
+    position: relative;
+    transition: transform .3s ease, opacity .3s ease, filter .3s ease, box-shadow .3s ease;
+  }
+
+  /* all the other cards fade */
+  .grille:hover .realisation:not(:hover) {
+    opacity: .4;
+    filter: grayscale(.6) blur(1px);
+    transform: scale(.97);
+  }
+
+  /* the card under the cursor grows */
+  .grille .realisation:hover {
+    transform: scale(1.06);
+    z-index: 2;
+    box-shadow: 0 20px 44px rgba(11, 42, 74, .3);
+  }
+}
+#lm {
+  background: #fff;
+  border-radius: 50%;
+  animation: glow 2.5s ease-in-out infinite alternate;
+  transition: transform .3s ease;
+}
+
+#lm:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 12px #fff, 0 0 28px #4dc3ff, 0 0 48px #0d8fe0;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 6px #fff, 0 0 14px #4dc3ff, 0 0 24px #0d8fe0; }
+  to   { box-shadow: 0 0 10px #fff, 0 0 26px #4dc3ff, 0 0 44px #0d8fe0; }
+}
+.face {
+  position: relative;
+  display: inline-block;
+}
+
+.dragon {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%) scale(.6);
+  margin-top: 8px;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease, transform .3s ease;
+}
+
+.face:hover .dragon {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+  animation: dragon-color 2s linear infinite;
+}
+
+@keyframes dragon-color {
+  0%   { color: #ff3b3b; text-shadow: 0 0 8px #ff3b3b, 0 0 20px #ff3b3b, 0 0 40px #ff3b3b; }
+  25%  { color: #ffb000; text-shadow: 0 0 8px #ffb000, 0 0 20px #ffb000, 0 0 40px #ffb000; }
+  50%  { color: #3bff6a; text-shadow: 0 0 8px #3bff6a, 0 0 20px #3bff6a, 0 0 40px #3bff6a; }
+  75%  { color: #3bc3ff; text-shadow: 0 0 8px #3bc3ff, 0 0 20px #3bc3ff, 0 0 40px #3bc3ff; }
+  100% { color: #c43bff; text-shadow: 0 0 8px #c43bff, 0 0 20px #c43bff, 0 0 40px #c43bff; }
+}
+.confetti {
+  position: fixed;
+  top: -20px;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  z-index: 9999;
+  pointer-events: none;
+  animation: chute linear forwards;
+}
+@keyframes chute {
+  to { transform: translateY(110vh) rotate(720deg); }
+}
+
+#form-contact input.invalide,
+#form-contact select.invalide,
+#form-contact textarea.invalide {
+  border-color: #c0262d;
+  background: #fff6f6;
+}
+/* photo with a rainbow glow */
+.ll {
+  border: 3px solid #fff;
+  animation: glow-arcenciel 4s linear infinite;
+}
+
+@keyframes glow-arcenciel {
+  0%   { box-shadow: 0 0 10px 3px #ff3b3b, 0 0 28px 8px rgba(255, 59, 59, .5); }
+  17%  { box-shadow: 0 0 10px 3px #ffb000, 0 0 28px 8px rgba(255, 176, 0, .5); }
+  34%  { box-shadow: 0 0 10px 3px #ffe600, 0 0 28px 8px rgba(255, 230, 0, .5); }
+  50%  { box-shadow: 0 0 10px 3px #3bff6a, 0 0 28px 8px rgba(59, 255, 106, .5); }
+  67%  { box-shadow: 0 0 10px 3px #3bc3ff, 0 0 28px 8px rgba(59, 195, 255, .5); }
+  84%  { box-shadow: 0 0 10px 3px #c43bff, 0 0 28px 8px rgba(196, 59, 255, .5); }
+  100% { box-shadow: 0 0 10px 3px #ff3b3b, 0 0 28px 8px rgba(255, 59, 59, .5); }
+}
+
+/* floating rainbow hearts */
+.coeurs {
+  position: relative;
+  display: inline-block;
+}
+
+.coeur {
+  position: absolute;
+  bottom: 60%;
+  font-size: 1.6rem;
+  opacity: 0;
+  pointer-events: none;
+  animation: monte 3s ease-in infinite, couleur-coeur 3s linear infinite;
+}
+
+.c1 { left: -10px; animation-delay: 0s; }
+.c2 { left: 20px;  animation-delay: .6s; }
+.c3 { left: 45px;  animation-delay: 1.2s; }
+.c4 { left: 70px;  animation-delay: 1.8s; }
+.c5 { left: 95px;  animation-delay: 2.4s; }
+
+@keyframes monte {
+  0%   { transform: translateY(0) scale(.5); opacity: 0; }
+  20%  { opacity: 1; }
+  100% { transform: translateY(-80px) scale(1.2); opacity: 0; }
+}
+
+@keyframes couleur-coeur {
+  0%   { color: #ff3b3b; text-shadow: 0 0 8px #ff3b3b; }
+  20%  { color: #ffb000; text-shadow: 0 0 8px #ffb000; }
+  40%  { color: #3bff6a; text-shadow: 0 0 8px #3bff6a; }
+  60%  { color: #3bc3ff; text-shadow: 0 0 8px #3bc3ff; }
+  80%  { color: #c43bff; text-shadow: 0 0 8px #c43bff; }
+  100% { color: #ff3b3b; text-shadow: 0 0 8px #ff3b3b; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ll, .coeur { animation: none; }
+}
