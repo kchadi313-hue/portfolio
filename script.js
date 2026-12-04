@@ -6,7 +6,7 @@ function erreur(id, texte) {
 }
 
 function lancerConfettis() {
-  var couleurs = ["#ff3b3b", "#ffb000", "#3bff6a", "#3bc3ff", "#c43bff", "#ff5fb0"];
+  var couleurs = ["#ff3b3b", "#ffb000", "#5a3eeb", "#3bc3ff", "#9f1ad8", "#ff5fb0"];
   for (var i = 0; i < 90; i++) {
     var c = document.createElement("span");
     c.className = "confetti";
@@ -28,7 +28,7 @@ form.addEventListener("submit", function (e) {
   var objet = document.getElementById("objet").value;
   var message = document.getElementById("message").value.trim();
 
-  // on efface les anciens messages
+  
   var ids = ["nom", "prenom", "email", "objet", "message"];
   for (var i = 0; i < ids.length; i++) {
     document.getElementById("erreur-" + ids[i]).textContent = "";
@@ -38,19 +38,19 @@ form.addEventListener("submit", function (e) {
 
   var valide = true;
 
-  // NOM : ne doit pas être vide
+  
   if (nom === "") {
     erreur("nom", "Le nom est obligatoire : la case est vide.");
     valide = false;
   }
 
-  // PRÉNOM : ne doit pas être vide
+  
   if (prenom === "") {
     erreur("prenom", "Le prénom est obligatoire : la case est vide.");
     valide = false;
   }
 
-  // EMAIL : pas vide + doit contenir @ + un point après le @
+  
   if (email === "") {
     erreur("email", "L'email est obligatoire : la case est vide.");
     valide = false;
@@ -71,7 +71,7 @@ form.addEventListener("submit", function (e) {
     valide = false;
   }
 
-  // MESSAGE : pas vide + au moins 20 caractères
+  
   if (message === "") {
     erreur("message", "Le message est obligatoire : la case est vide.");
     valide = false;
@@ -80,7 +80,7 @@ form.addEventListener("submit", function (e) {
     valide = false;
   }
 
-  // TOUT EST BON
+  
   if (valide === true) {
     document.getElementById("message-succes").textContent = "🎉 Félicitations ! Votre message a bien été envoyé.";
     lancerConfettis();
